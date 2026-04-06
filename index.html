@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAT Vocabulary B–C | Ethics & Philosophy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --border: #e0ddd6;
+    --border-strong: #c8c4bb;
+    --text: #1a1816;
+    --text-muted: #6b6860;
+    --text-hint: #a09d96;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0ea;
+    --accent-border: #b2cdb8;
+    --danger: #8b2020;
+    --danger-light: #fdf0f0;
+    --danger-border: #e8b4b4;
+    --success: #1e4d2b;
+    --success-light: #eef5f0;
+    --success-border: #a8cdb3;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .quiz-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .quiz-header .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 500px) {
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+
+  .meta-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 5px;
+  }
+
+  .meta-field input {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .meta-field input:focus { border-color: var(--accent); }
+
+  /* Section cards */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+  }
+
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .instructions {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.25rem;
+    border-left: 3px solid var(--border-strong);
+  }
+
+  /* Word bank */
+  .wordbank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 1.25rem;
+  }
+
+  .wb-pill {
+    font-size: 13px;
+    padding: 4px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+    color: var(--text-muted);
+    background: var(--bg);
+    font-weight: 500;
+  }
+
+  /* Passage */
+  .passage {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .blank-select select {
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 2px 8px 2px 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .blank-select select:focus { border-color: var(--accent); }
+
+  /* MCQ */
+  .question { margin-bottom: 1.5rem; }
+  .question:last-child { margin-bottom: 0; }
+
+  .q-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 7px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .option:hover { background: var(--bg); border-color: var(--border-strong); }
+
+  .option input[type=radio] {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+  }
+
+  /* Scenario */
+  .scenario {
+    margin-bottom: 1.25rem;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+
+  .scenario:last-child { margin-bottom: 0; }
+
+  .scenario-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 6px;
+  }
+
+  .scenario-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .scenario-controls {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .scenario-controls label {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 7px;
+    white-space: nowrap;
+  }
+
+  .scenario-controls select {
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    min-width: 140px;
+  }
+
+  .scenario-controls textarea {
+    flex: 1;
+    min-width: 200px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+    min-height: 52px;
+    outline: none;
+    line-height: 1.5;
+  }
+
+  .scenario-controls select:focus,
+  .scenario-controls textarea:focus { border-color: var(--accent); }
+
+  /* Divider */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+
+  /* Submit row */
+  .submit-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 0.5rem;
+  }
+
+  button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  button:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover { background: var(--bg); }
+
+  /* Result banner */
+  .result-banner {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .result-banner.show { display: block; }
+
+  .result-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .result-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Correct / incorrect states */
+  .option.correct { background: var(--success-light) !important; border-color: var(--success-border) !important; color: var(--success); }
+  .option.incorrect { background: var(--danger-light) !important; border-color: var(--danger-border) !important; color: var(--danger); }
+
+  select.correct { border-color: var(--success-border) !important; background: var(--success-light) !important; }
+  select.incorrect { border-color: var(--danger-border) !important; background: var(--danger-light) !important; }
+
+  /* Word list section */
+  .wordlist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .wordlist { grid-template-columns: 1fr; } }
+
+  .word-entry {
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .word-entry .word {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .word-entry .def {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="quiz-header">
+    <div class="badge">SAT 333 Vocabulary · Group 2</div>
+    <h1>Ethics &amp; Philosophy<br>Vocabulary Quiz</h1>
+    <p class="subtitle">Letters B–C &nbsp;·&nbsp; Morality, Human Rights &amp; Systemic Values &nbsp;·&nbsp; Members: William Xu · Jared Kong · Bohan Liu</p>
+    <div class="meta-grid">
+      <div class="meta-field"><label>Name</label><input type="text" id="inp-name" placeholder="Your full name" /></div>
+      <div class="meta-field"><label>Class</label><input type="text" id="inp-class" placeholder="e.g. 1A" /></div>
+      <div class="meta-field"><label>Date</label><input type="date" id="inp-date" /></div>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section">
+    <div class="section-tag">Section A</div>
+    <h2>Thematic Cloze</h2>
+    <div class="instructions">Complete the passage by selecting the most appropriate word from the word bank. Each word may be used once, more than once, or not at all.</div>
+    <div class="wordbank">
+      <span class="wb-pill">Balance</span><span class="wb-pill">Concede</span><span class="wb-pill">Contrast</span><span class="wb-pill">Contempt</span><span class="wb-pill">Contribute</span><span class="wb-pill">Consequence</span><span class="wb-pill">Concise</span><span class="wb-pill">Conviction</span><span class="wb-pill">Controversy</span>
+    </div>
+    <div class="passage">
+      In modern governance, policymakers often attempt to <span class="blank-select"><select id="a1"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(1) competing interests, particularly when economic priorities conflict with ethical responsibilities. While some policies aim to promote fairness, differing interpretations frequently lead to public <span class="blank-select"><select id="a2"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(2) over what constitutes justice.
+      <br><br>
+      In Singapore, debates surrounding issues such as housing affordability and public policy reforms highlight how governments must <span class="blank-select"><select id="a3"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(3) differences between competing viewpoints. When authorities fail to <span class="blank-select"><select id="a4"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(4) valid criticism, public dissatisfaction may increase, and citizens may respond with <span class="blank-select"><select id="a5"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(5) rather than trust.
+      <br><br>
+      Moreover, policies that are designed to improve societal conditions must <span class="blank-select"><select id="a6"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(6) to long-term development while avoiding unintended <span class="blank-select"><select id="a7"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(7) that may affect vulnerable groups. As discussions intensify, these issues often develop into prolonged <span class="blank-select"><select id="a8"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(8), reflecting deeper societal concerns.
+      <br><br>
+      Ultimately, leaders must communicate their ideas in a <span class="blank-select"><select id="a9"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(9) manner while demonstrating strong <span class="blank-select"><select id="a10"><option value="">—</option><option>Balance</option><option>Concede</option><option>Contrast</option><option>Contempt</option><option>Contribute</option><option>Consequence</option><option>Concise</option><option>Conviction</option><option>Controversy</option></select></span>&nbsp;(10) in their ethical principles.
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section">
+    <div class="section-tag">Section B</div>
+    <h2>Tone &amp; Attitude MCQ</h2>
+    <div class="instructions">Identify the tone or attitude conveyed in each statement.</div>
+
+    <div class="question">
+      <div class="q-label">Question 1</div>
+      <div class="q-text">"Policies must consider both individual rights and societal needs in order to maintain fairness."</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="b1" value="A"> A) Balanced</label>
+        <label class="option"><input type="radio" name="b1" value="B"> B) Biased</label>
+        <label class="option"><input type="radio" name="b1" value="C"> C) Cynical</label>
+        <label class="option"><input type="radio" name="b1" value="D"> D) Critical</label>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="question">
+      <div class="q-label">Question 2</div>
+      <div class="q-text">"Housing affordability remains a key concern, with differing views on whether current policies are sufficient."</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="b2" value="A"> A) Balanced</label>
+        <label class="option"><input type="radio" name="b2" value="B"> B) Contemptuous</label>
+        <label class="option"><input type="radio" name="b2" value="C"> C) Cynical</label>
+        <label class="option"><input type="radio" name="b2" value="D"> D) Biased</label>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="question">
+      <div class="q-label">Question 3</div>
+      <div class="q-text">"The policy appears to prioritise economic growth while neglecting social equality."</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="b3" value="A"> A) Balanced</label>
+        <label class="option"><input type="radio" name="b3" value="B"> B) Critical</label>
+        <label class="option"><input type="radio" name="b3" value="C"> C) Concise</label>
+        <label class="option"><input type="radio" name="b3" value="D"> D) Biased</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section">
+    <div class="section-tag">Section C</div>
+    <h2>Singaporean Spotlight — Logic Match</h2>
+    <div class="instructions">Match each scenario to the most appropriate vocabulary word, and provide a brief explanation showing the logical link.</div>
+
+    <div class="wordbank">
+      <span class="wb-pill">A) Controversy</span>
+      <span class="wb-pill">B) Contrast</span>
+      <span class="wb-pill">C) Concise</span>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-num">Scenario 1</div>
+      <div class="scenario-text">In Singapore, rising resale flat prices and increasing million-dollar housing transactions have led to ongoing public debate about affordability and fairness in the housing system.</div>
+      <div class="scenario-controls">
+        <label>SAT word:</label>
+        <select id="c1w">
+          <option value="">— Select —</option>
+          <option value="A) Controversy">A) Controversy</option>
+          <option value="B) Contrast">B) Contrast</option>
+          <option value="C) Concise">C) Concise</option>
+        </select>
+        <textarea id="c1e" placeholder="Explain the logical link…"></textarea>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-num">Scenario 2</div>
+      <div class="scenario-text">Neighbour disputes in Singapore's high-density housing estates often arise from issues such as noise, shared spaces, and differing lifestyles, requiring mediation to resolve conflicts.</div>
+      <div class="scenario-controls">
+        <label>SAT word:</label>
+        <select id="c2w">
+          <option value="">— Select —</option>
+          <option value="A) Controversy">A) Controversy</option>
+          <option value="B) Contrast">B) Contrast</option>
+          <option value="C) Concise">C) Concise</option>
+        </select>
+        <textarea id="c2e" placeholder="Explain the logical link…"></textarea>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-num">Scenario 3</div>
+      <div class="scenario-text">Government public advisories in Singapore frequently use short, clear messages and infographics to communicate important policies effectively to citizens.</div>
+      <div class="scenario-controls">
+        <label>SAT word:</label>
+        <select id="c3w">
+          <option value="">— Select —</option>
+          <option value="A) Controversy">A) Controversy</option>
+          <option value="B) Contrast">B) Contrast</option>
+          <option value="C) Concise">C) Concise</option>
+        </select>
+        <textarea id="c3e" placeholder="Explain the logical link…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Word List -->
+  <div class="section">
+    <div class="section-tag">Section E</div>
+    <h2>Word List &amp; Definitions</h2>
+    <div style="margin-top: 1rem;" class="wordlist">
+      <div class="word-entry"><div class="word">Balance</div><div class="def">To maintain equilibrium between opposing factors</div></div>
+      <div class="word-entry"><div class="word">Concede</div><div class="def">To admit that something is true or valid</div></div>
+      <div class="word-entry"><div class="word">Contrast</div><div class="def">To highlight differences between ideas</div></div>
+      <div class="word-entry"><div class="word">Contempt</div><div class="def">A feeling of disrespect or disregard</div></div>
+      <div class="word-entry"><div class="word">Contribute</div><div class="def">To add or give towards something</div></div>
+      <div class="word-entry"><div class="word">Consequence</div><div class="def">A result or outcome</div></div>
+      <div class="word-entry"><div class="word">Concise</div><div class="def">Expressing ideas clearly in few words</div></div>
+      <div class="word-entry"><div class="word">Conviction</div><div class="def">A strong and firmly held belief</div></div>
+      <div class="word-entry"><div class="word">Controversy</div><div class="def">Prolonged public disagreement</div></div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-row">
+    <button class="btn-secondary" onclick="resetQuiz()">Reset</button>
+    <button class="btn-primary" onclick="submitQuiz()">Submit &amp; Check Answers</button>
+  </div>
+
+  <div class="result-banner" id="result-banner">
+    <div class="result-score" id="result-score"></div>
+    <div class="result-sub" id="result-sub"></div>
+  </div>
+
+</div>
+
+<script>
+const answersA = {
+  a1:'Balance', a2:'Controversy', a3:'Contrast', a4:'Concede', a5:'Contempt',
+  a6:'Contribute', a7:'Consequence', a8:'Controversy', a9:'Concise', a10:'Conviction'
+};
+const answersB = { b1:'A', b2:'A', b3:'B' };
+const answersC = { c1w:'A) Controversy', c2w:'B) Contrast', c3w:'C) Concise' };
+
+function submitQuiz() {
+  // Reset previous marks
+  document.querySelectorAll('select').forEach(s => s.classList.remove('correct','incorrect'));
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','incorrect'));
+
+  let correct = 0, total = 0;
+
+  // Section A
+  for (const [id, ans] of Object.entries(answersA)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    total++;
+    if (el.value === ans) { el.classList.add('correct'); correct++; }
+    else if (el.value !== '') el.classList.add('incorrect');
+  }
+
+  // Section B
+  for (const [name, ans] of Object.entries(answersB)) {
+    const allOpts = document.querySelectorAll(`input[name="${name}"]`);
+    const selected = document.querySelector(`input[name="${name}"]:checked`);
+    total++;
+    allOpts.forEach(r => {
+      const label = r.closest('.option');
+      if (r.value === ans) label.classList.add('correct');
+      else if (r.checked) label.classList.add('incorrect');
+    });
+    if (selected && selected.value === ans) correct++;
+  }
+
+  // Section C (word match only)
+  for (const [id, ans] of Object.entries(answersC)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    total++;
+    if (el.value === ans) { el.classList.add('correct'); correct++; }
+    else if (el.value !== '') el.classList.add('incorrect');
+  }
+
+  const pct = Math.round((correct / total) * 100);
+  let msg;
+  if (pct >= 85) msg = 'Excellent work — you have a strong grasp of these vocabulary words.';
+  else if (pct >= 60) msg = 'Good attempt. Review the highlighted answers and revisit the word list.';
+  else msg = 'Keep practising. Use the word list in Section E and try again.';
+  msg += ' (Section C explanation boxes are for manual review by your teacher.)';
+
+  const banner = document.getElementById('result-banner');
+  document.getElementById('result-score').textContent = correct + ' / ' + total + ' correct (' + pct + '%)';
+  document.getElementById('result-sub').textContent = msg;
+  banner.classList.add('show');
+  banner.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  document.querySelectorAll('select').forEach(s => { s.value = ''; s.classList.remove('correct','incorrect'); });
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','incorrect'));
+  document.getElementById('result-banner').classList.remove('show');
+}
+
+// Set today's date as default
+document.getElementById('inp-date').valueAsDate = new Date();
+</script>
+</body>
+</html>
